@@ -1,0 +1,20 @@
+.wrap {
+  position: relative;
+  width: 80%;
+  max-width: 520px;
+  aspect-ratio: 1.2 / 1;
+}
+
+.wrap svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes pkSpin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@keyframes pkSpinR { from { transform: rotate(0); } to { transform: rotate(-360deg); } }
+
+.ringA { transform-origin: 50% 50%; animation: pkSpin 40s linear infinite; }
+.ringB { transform-origin: 50% 50%; animation: pkSpinR 60s linear infinite; }
+.ringC { transform-origin: 50% 50%; animation: pkSpin 90s linear infinite; }

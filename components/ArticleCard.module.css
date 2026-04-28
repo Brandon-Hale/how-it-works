@@ -1,0 +1,166 @@
+.card {
+  grid-column: span 6;
+  background: var(--color-ink);
+  padding: 36px 32px 28px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 340px;
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.35s ease;
+  overflow: hidden;
+}
+
+.card.lg {
+  grid-column: span 12;
+  min-height: 420px;
+}
+
+.card:hover {
+  background: #13161c;
+}
+
+.card.soon {
+  cursor: not-allowed;
+  opacity: 0.78;
+}
+
+.card.soon:hover {
+  background: var(--color-ink);
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-muted);
+  letter-spacing: 0.1em;
+  display: flex;
+  justify-content: space-between;
+}
+
+.status {
+  color: var(--color-accent);
+}
+
+.statusSoon {
+  color: var(--color-muted);
+}
+
+.topic {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(36px, 4.4vw, 64px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 96;
+}
+
+.topic em {
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+.blurb {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-muted);
+  max-width: 46ch;
+}
+
+.tags {
+  margin-top: auto;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(243, 238, 228, 0.45);
+}
+
+.tag::before {
+  content: "·\00a0";
+}
+
+.tag:first-child::before {
+  content: "";
+}
+
+.arrow {
+  position: absolute;
+  right: 28px;
+  bottom: 24px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--color-rule);
+  display: grid;
+  place-items: center;
+  transition: transform 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+}
+
+.arrow svg {
+  width: 14px;
+  height: 14px;
+  stroke: var(--color-paper);
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.card:hover .arrow {
+  transform: translate(4px, -4px);
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+}
+
+.card:hover .arrow svg {
+  stroke: var(--color-ink);
+}
+
+.card.soon:hover .arrow {
+  transform: none;
+  border-color: var(--color-rule);
+  background: transparent;
+}
+
+.card.soon:hover .arrow svg {
+  stroke: var(--color-paper);
+}
+
+.featureArt {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background:
+    radial-gradient(600px 280px at 90% 30%, rgba(232, 176, 74, 0.18), transparent 60%),
+    radial-gradient(500px 240px at 10% 90%, rgba(122, 184, 255, 0.14), transparent 60%);
+}
+
+.featureArt svg {
+  position: absolute;
+  right: -2%;
+  top: 8%;
+  width: 46%;
+  height: auto;
+  opacity: 0.85;
+}
+
+.lockring {
+  filter: drop-shadow(0 6px 30px rgba(232, 176, 74, 0.35));
+}
+
+@media (max-width: 760px) {
+  .card {
+    grid-column: span 12;
+    min-height: 280px;
+    padding: 28px 22px 24px;
+  }
+
+  .card.lg {
+    min-height: 340px;
+  }
+}

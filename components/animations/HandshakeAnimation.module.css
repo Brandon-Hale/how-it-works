@@ -1,0 +1,54 @@
+.wrap {
+  position: relative;
+  width: 80%;
+  max-width: 520px;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+}
+
+.wrap svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+@keyframes hsSpin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@keyframes hsSpinR { from { transform: rotate(0); } to { transform: rotate(-360deg); } }
+@keyframes hsPulse {
+  0%, 100% { opacity: .6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+@keyframes hsTravelRight {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translate(280px, 0); opacity: 0; }
+}
+@keyframes hsTravelLeft {
+  0%   { transform: translate(280px, 0); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translate(0, 0); opacity: 0; }
+}
+
+.ringA { transform-origin: 50% 50%; animation: hsSpin 50s linear infinite; }
+.ringB { transform-origin: 50% 50%; animation: hsSpinR 80s linear infinite; }
+.ringC { transform-origin: 50% 50%; animation: hsSpin 110s linear infinite; }
+
+.lockGlow {
+  transform-origin: 50% 50%;
+  animation: hsPulse 4s ease-in-out infinite;
+}
+
+.packetClient {
+  transform-origin: 0 0;
+  animation: hsTravelRight 5.4s cubic-bezier(.55, .08, .3, 1) infinite;
+}
+
+.packetServer {
+  transform-origin: 0 0;
+  animation: hsTravelLeft 5.4s cubic-bezier(.55, .08, .3, 1) infinite 2.7s;
+}

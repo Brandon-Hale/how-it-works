@@ -1,0 +1,238 @@
+.sidebar {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  bottom: 0;
+  width: 260px;
+  background: var(--color-ink);
+  border-right: 1px solid var(--color-rule);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.searchWrap {
+  padding: 18px 18px 14px;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.searchInput {
+  width: 100%;
+  height: 34px;
+  padding: 0 12px 0 32px;
+  background: var(--color-ink-2);
+  border: 1px solid var(--color-rule);
+  border-radius: 8px;
+  color: var(--color-paper);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.searchInput::placeholder {
+  color: var(--color-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 10px;
+}
+
+.searchInput:focus {
+  border-color: var(--color-accent);
+  background: var(--color-ink-3);
+}
+
+.searchIcon {
+  position: absolute;
+  margin-top: 9px;
+  margin-left: 11px;
+  pointer-events: none;
+  width: 14px;
+  height: 14px;
+  stroke: var(--color-muted);
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0 24px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-rule) transparent;
+}
+
+.category {
+  padding: 14px 18px 4px;
+}
+
+.categoryLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.categoryLabel::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--color-rule);
+}
+
+.link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  margin: 1px 0;
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--color-paper);
+  font-family: var(--font-serif);
+  transition: background 0.15s, color 0.15s;
+  font-variation-settings: "opsz" 24;
+}
+
+.link:hover {
+  background: var(--color-ink-2);
+}
+
+.link.active {
+  background: var(--color-ink-2);
+}
+
+.link.active::before {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 18px;
+  background: var(--color-accent);
+  margin-left: -14px;
+  margin-top: 4px;
+  border-radius: 0 2px 2px 0;
+}
+
+.linkRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-muted);
+  letter-spacing: 0.06em;
+  min-width: 22px;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.25;
+}
+
+.title em {
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+.statusDot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.statusLive { background: var(--color-accent); box-shadow: 0 0 6px rgba(232, 176, 74, 0.5); }
+.statusSketch { background: var(--color-muted); }
+.statusDrafting { background: var(--color-dim); }
+
+.statusText {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.empty {
+  padding: 24px 18px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.toggle {
+  display: none;
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 51;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--color-ink-2);
+  border: 1px solid var(--color-rule);
+  color: var(--color-paper);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+.toggle svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--color-paper);
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.backdrop {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    width: 280px;
+    top: 0;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.4);
+  }
+
+  .sidebarOpen {
+    transform: translateX(0);
+  }
+
+  .toggle {
+    display: flex;
+  }
+
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(14, 16, 20, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 39;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .backdropOpen {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}

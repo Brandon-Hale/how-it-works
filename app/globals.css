@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0e1014;
+  --color-ink-2: #15181f;
+  --color-ink-3: #1c2029;
+  --color-paper: #f3eee4;
+  --color-paper-2: #e8e0cf;
+  --color-paper-3: #d8cdb4;
+  --color-accent: #e8b04a;
+  --color-accent-2: #7ab8ff;
+  --color-accent-3: #f06b5f;
+  --color-rule: rgba(243, 238, 228, 0.14);
+  --color-rule-strong: rgba(243, 238, 228, 0.28);
+  --color-muted: rgba(243, 238, 228, 0.55);
+  --color-dim: rgba(243, 238, 228, 0.35);
+
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, Menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
+.app-shell {
+  margin-left: 260px;
+  position: relative;
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    margin-left: 0;
+  }
+}
